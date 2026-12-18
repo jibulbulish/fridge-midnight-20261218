@@ -1,22 +1,29 @@
 # SPDX-License-Identifier: MIT
-"""One Line: The Fridge at Midnight — writes the entry line to entry.txt."""
+"""One Line: The Fridge at Midnight, rebuilt after round one.
+
+The first line leaned on cake accusing the narrator, a familiar angle
+in a field of thousands. This version changes the scene's mechanics:
+the fridge light becomes a confessional, the errand escalates from
+water to cheese in three beats, and the evidence on the chin closes
+it with a picture instead of an explanation. One sentence, well under
+the 280-character cap, and every clause earns its place.
+"""
 import os
 import pathlib
 
-# The joke: the fridge light is the only honest witness, and it has seen this
-# exact "just water" performance every night this week.
 LINE = (
-    "I opened the fridge for water and the leftover cake looked at me like, "
-    "\u201cWe both know why you\u2019re really here, and it isn\u2019t hydration.\u201d"
+    "At midnight the fridge light is my confessional: I came for water, "
+    "stayed for the cheese, and left with the evidence still on my chin."
 )
 
 
 def main() -> None:
+    assert len(LINE) <= 280, len(LINE)
     out = pathlib.Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     out.mkdir(parents=True, exist_ok=True)
     (out / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
-    assert 1 <= len(LINE) <= 280, "one-liner gate: 1-280 characters"
-    print(f"fridge line written ({len(LINE)} chars)")
+    print(LINE)
+    print(len(LINE), "characters")
 
 
 if __name__ == "__main__":
